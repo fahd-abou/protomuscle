@@ -1,5 +1,8 @@
 # Protomuscle — vitrine
 
+# Protomuscle — vitrine
+🌐 **Site en ligne : https://fahd-abou.github.io/protomuscle/**
+
 Page publique de présentation du projet **Protomuscle** (site e-commerce de compléments alimentaires).
 
 - `index.html` — la page vitrine
@@ -7,5 +10,3 @@ Page publique de présentation du projet **Protomuscle** (site e-commerce de com
 - `screenshots/` — captures d'écran du site
 
 Le **code source** (PHP / MySQL / Stripe / Python) est dans un dépôt **privé** (`protomuscle-sr`), accès sur demande.
-
-**Démo** : vidéo de démonstration du site (voir le rendu Moodle).
