@@ -1,6 +1,4 @@
 # Protomuscle — vitrine
-
-# Protomuscle — vitrine
 🌐 **Site en ligne : https://fahd-abou.github.io/protomuscle/**
 
 Page publique de présentation du projet **Protomuscle** (site e-commerce de compléments alimentaires).
