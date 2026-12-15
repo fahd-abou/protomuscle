@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Protomuscle — Site e-commerce de compléments alimentaires</title>
+    <link rel="stylesheet" href="style.css" type="text/css" media="screen" />
+</head>
+<body>
+
+<header class="entete">
+    <div class="contenu">
+        <a class="logo" href="#"><span>PROTO</span>MUSCLE</a>
+        <nav>
+            <a href="#fonctionnalites">Fonctionnalités</a>
+            <a href="#securite">Sécurité</a>
+            <a href="#galerie">Captures</a>
+            <a href="#technique">Technique</a>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="contenu">
+        <p class="accroche">Projet de Programmation Web — L3 MIASHS, Université Paul-Valéry Montpellier 3</p>
+        <h1>Protomuscle</h1>
+        <p class="sous-titre">Site e-commerce de compléments alimentaires, développé <strong>sans framework</strong> :
+            PHP 8, MySQL (PDO), Stripe et un filtre de chat par intelligence artificielle.</p>
+        <div class="badges">
+            <span class="badge">PHP 8</span>
+            <span class="badge">MySQL · PDO</span>
+            <span class="badge">Stripe Checkout</span>
+            <span class="badge">jQuery · AJAX</span>
+            <span class="badge">Python · BERT</span>
+            <span class="badge">Git</span>
+        </div>
+        <p class="liens-hero">
+            <a class="bouton" href="#galerie">Voir les captures</a>
+            <a class="bouton secondaire" href="#technique">La stack technique</a>
+        </p>
+    </div>
+</section>
+
+<main class="contenu">
+
+    <section id="fonctionnalites">
+        <h2>Fonctionnalités</h2>
+        <div class="grille">
+            <article class="carte">
+                <h3>Catalogue</h3>
+                <p>30 articles, triés par note moyenne (<code>AVG</code> + <code>LEFT JOIN</code>), avec leurs étoiles.</p>
+            </article>
+            <article class="carte">
+                <h3>Comptes clients</h3>
+                <p>Inscription et connexion en AJAX, mots de passe hachés avec <strong>bcrypt</strong>.</p>
+            </article>
+            <article class="carte">
+                <h3>Panier &amp; stocks</h3>
+                <p>Panier en session, réservation du stock dès l'ajout, expiration au bout de 30 minutes.</p>
+            </article>
+            <article class="carte">
+                <h3>Paiement Stripe</h3>
+                <p>Checkout Session côté serveur et <strong>vérification du paiement</strong> au retour.</p>
+            </article>
+            <article class="carte">
+                <h3>Avis &amp; likes</h3>
+                <p>Commentaires notés de 1 à 5, réservés aux acheteurs, avec likes et suppression.</p>
+            </article>
+            <article class="carte">
+                <h3>Questions / réponses</h3>
+                <p>Réponses imbriquées affichées de façon récursive (<code>id_parent</code>).</p>
+            </article>
+            <article class="carte">
+                <h3>Chat modéré</h3>
+                <p>Messages purgés après 10 minutes, filtre à trois niveaux : mots interdits, BERT, TF-IDF.</p>
+            </article>
+            <article class="carte">
+                <h3>Recherche</h3>
+                <p>Recherche dans les questions avec des requêtes préparées (<code>LIKE</code>).</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="securite">
+        <h2>Sécurité</h2>
+        <ul>
+            <li><strong>Injections SQL</strong> : toutes les requêtes utilisent <code>prepare()</code> / <code>execute()</code>.</li>
+            <li><strong>XSS</strong> : échappement à la sortie avec <code>htmlspecialchars</code> ; le chat utilise <code>createTextNode</code>.</li>
+            <li><strong>CSRF</strong> : jetons aléatoires à usage unique, stockés en session.</li>
+            <li><strong>Sessions</strong> : <code>session_regenerate_id(true)</code> après la connexion.</li>
+            <li><strong>Mots de passe</strong> : bcrypt (<code>password_hash</code> / <code>password_verify</code>).</li>
+            <li><strong>Anti-survente</strong> : réservations expirables et transactions SQL avec <code>FOR UPDATE</code>.</li>
+            <li><strong>Paiement</strong> : vérification <code>payment_status === 'paid'</code> et du client avant d'enregistrer la commande.</li>
+        </ul>
+    </section>
+
+    <section id="galerie">
+        <h2>Captures</h2>
+        <div class="galerie">
+            <figure><img src="screenshots/accueil.png" alt="Page d'accueil — catalogue des articles" /><figcaption>Accueil — le catalogue</figcaption></figure>
+            <figure><img src="screenshots/produit.png" alt="Fiche produit Whey Isolate" /><figcaption>Fiche produit</figcaption></figure>
+            <figure><img src="screenshots/connexion.png" alt="Page de connexion" /><figcaption>Connexion</figcaption></figure>
+            <figure><img src="screenshots/chat.png" alt="Chat avec filtre de modération" /><figcaption>Chat filtré</figcaption></figure>
+            <figure><img src="screenshots/recherche.png" alt="Recherche dans les questions" /><figcaption>Recherche</figcaption></figure>
+            <figure><img src="screenshots/contact.png" alt="Page contact" /><figcaption>Contact</figcaption></figure>
+        </div>
+    </section>
+
+    <section id="technique">
+        <h2>Technique</h2>
+        <table>
+            <tr><th>Partie</th><th>Technologie</th></tr>
+            <tr><td>Serveur</td><td>Apache + PHP 8 (MAMP)</td></tr>
+            <tr><td>Base de données</td><td>MySQL, 9 tables, PDO</td></tr>
+            <tr><td>Paiement</td><td>Stripe Checkout (stripe-php via Composer)</td></tr>
+            <tr><td>Front</td><td>HTML, CSS, JavaScript, jQuery, AJAX</td></tr>
+            <tr><td>IA / modération</td><td>Python : TF-IDF (ScoreMap) et BERT multilingue (serveur Flask)</td></tr>
+            <tr><td>Versionnage</td><td>Git — dépôt privé</td></tr>
+        </table>
+        <p class="note">Le code source est conservé dans un dépôt <strong>privé</strong> (accès sur demande).
+            Cette page est la vitrine publique du projet.</p>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="contenu">
+        <p>Protomuscle — projet de Programmation Web · El Hadj Aboubakar Fahd</p>
+        <p><a href="mailto:fahdabou0@gmail.com">fahdabou0@gmail.com</a> · <a href="https://github.com/fahd-abou">github.com/fahd-abou</a></p>
+    </div>
+</footer>
+
+</body>
+</html>
